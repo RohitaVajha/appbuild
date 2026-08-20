@@ -42,6 +42,68 @@ npm run dev
 Both are safe in the browser; row-level security is what protects the data, not
 key secrecy.
 
+## Running it on your phone
+
+You need the two Supabase values above in `.env.local` first. Then pick a route.
+
+### Same Wi-Fi (fastest)
+
+```bash
+npm run dev
+```
+
+Find your computer's address on the network:
+
+```bash
+ipconfig getifaddr en0                 # macOS
+hostname -I | awk '{print $1}'         # Linux
+ipconfig                               # Windows - use the IPv4 Address
+```
+
+Open `http://<that-address>:3000` on your phone, on the same Wi-Fi. Private LAN
+ranges are already allowlisted in `next.config.ts`, which `next dev` otherwise
+blocks as cross-origin.
+
+This is plain HTTP, so Android will not offer a true "Install". Good enough for
+trying it; use a tunnel or a deployment for the real home-screen experience.
+
+### Over HTTPS, without deploying
+
+A tunnel gives you a real HTTPS URL pointing at your local server, which is what
+Android needs before it will offer to install the app.
+
+```bash
+npm run build && npm run start        # terminal 1
+npx cloudflared tunnel --url http://localhost:3000   # terminal 2
+```
+
+The second command prints a `https://....trycloudflare.com` URL. That host is
+already allowlisted for dev. The URL changes each run, so add it to Supabase's
+redirect list (below) or turn email confirmation off.
+
+### Deployed
+
+Any host that runs Next.js works — Vercel, Netlify, Cloudflare Pages. Set the two
+environment variables in the host's dashboard, not in a committed file.
+
+### Before your first sign-up
+
+By default Supabase emails a confirmation link, and that link has to point back at
+an allowlisted URL. In the Supabase dashboard:
+
+- **Authentication → Sign In / Providers → Email** — turn *Confirm email* off for
+  the smoothest start on a personal app. You then sign up and are straight in.
+- Or leave it on and add your URL under **Authentication → URL Configuration →
+  Redirect URLs**, including `/auth/confirm`.
+
+### Add to the home screen
+
+- **iPhone (Safari)** — Share → *Add to Home Screen*. Safari is the only browser
+  on iOS that can do this.
+- **Android (Chrome)** — the ⋮ menu → *Install app* (or *Add to Home screen*).
+
+It then opens full screen with its own icon, no browser chrome.
+
 ## How the data is protected
 
 - `public.items` has RLS enabled with per-operation policies keyed on
