@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Palette: warm paper + ink, with a muted clay accent.
+   Light is the base; dark overrides only the tokens.
+   --------------------------------------------------------------- */
+:root {
+  --background: #faf8f5;
+  --surface: #ffffff;
+  --surface-muted: #f2efe9;
+  --foreground: #23201c;
+  --muted: #6f6860;
+  --border: #e3ddd3;
+  --accent: #b4693f;
+  --accent-contrast: #ffffff;
+  --accent-soft: #f6ebe2;
+  --danger: #b4453f;
+  --shadow: 0 1px 2px rgb(35 32 28 / 0.05), 0 8px 24px -12px rgb(35 32 28 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #17150f;
+    --surface: #201d17;
+    --surface-muted: #2a261e;
+    --foreground: #f0ece4;
+    --muted: #a49c90;
+    --border: #37322a;
+    --accent: #d98c5f;
+    --accent-contrast: #1a1712;
+    --accent-soft: #302720;
+    --danger: #e07a72;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Respect the iPhone notch / home indicator when installed standalone. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Keep iOS from zooming when a form field is focused. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
