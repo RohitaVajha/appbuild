@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
     '172.31.*.*',
     '*.local',
     '*.trycloudflare.com',
+    '*.app.github.dev',
   ],
 }
 
