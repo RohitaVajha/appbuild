@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { supabaseEnv } from '@/lib/supabase/env'
 
 /** Routes reachable without a session. Everything else redirects to /login. */
 const PUBLIC_ROUTES = ['/login', '/auth']
@@ -8,10 +9,11 @@ export async function proxy(request: NextRequest) {
   // Start from a passthrough response so refreshed auth cookies land on both
   // the outgoing request (for this render) and the browser (for the next one).
   let response = NextResponse.next({ request })
+  const { url: supabaseUrl, key: supabaseKey } = supabaseEnv()
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    supabaseUrl,
+    supabaseKey,
     {
       cookies: {
         getAll() {
