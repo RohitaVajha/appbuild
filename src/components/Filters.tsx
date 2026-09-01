@@ -71,13 +71,15 @@ export function Filters({ total }: { total: number }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by name, brand, colour…"
           aria-label="Search your wardrobe"
-          className={`${CONTROL} min-w-0 flex-1`}
+          // Own row on a phone: sharing with both selects squeezed this to a
+          // few characters. From sm up there is room for all three inline.
+          className={`${CONTROL} min-w-0 basis-full sm:flex-1 sm:basis-auto`}
         />
         <select
           value={category}
           onChange={(e) => setParam('category', e.target.value)}
           aria-label="Filter by category"
-          className={CONTROL}
+          className={`${CONTROL} min-w-0 flex-1 sm:flex-none`}
         >
           <option value="">All categories</option>
           {CATEGORIES.map((value) => (
@@ -90,7 +92,7 @@ export function Filters({ total }: { total: number }) {
           value={season}
           onChange={(e) => setParam('season', e.target.value)}
           aria-label="Filter by season"
-          className={CONTROL}
+          className={`${CONTROL} min-w-0 flex-1 sm:flex-none`}
         >
           <option value="">Any season</option>
           {SEASONS.map((value) => (
