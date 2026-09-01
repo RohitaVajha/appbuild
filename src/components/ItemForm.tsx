@@ -40,8 +40,11 @@ export function ItemForm({ userId, action, item, submitLabel }: Props) {
       />
 
       <div>
+        {/* Every other field is labelled "(optional)", so an unmarked Name gave
+            no clue it was the one that blocks submitting. Leaving it empty only
+            raised a native tooltip, which is easy to miss on a phone. */}
         <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-          Name
+          Name <span className="font-normal text-muted">(required)</span>
         </label>
         <input
           id="name"
